@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kính tặng Bà Nội</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-red: #8b0000;
+            --light-gold: #f9e29d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Times New Roman', Times, serif; }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(circle, #4a0404 0%, #000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Hiệu ứng bụi vàng rơi nhẹ nhàng */
+        .gold-dust {
+            position: absolute;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Hộp quà tri ân */
+        .gift-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .gift-box {
+            font-size: 120px;
+            filter: drop-shadow(0 0 20px var(--gold));
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+
+        .tap-text {
+            color: var(--light-gold);
+            margin-top: 20px;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--gold);
+        }
+
+        /* Bức thư tri ân của cháu */
+        .letter-modal {
+            display: none;
+            position: fixed;
+            width: 90%;
+            max-width: 500px;
+            background: #fff9e6; /* Màu giấy lụa cổ điển */
+            border: 8px double var(--gold);
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+            z-index: 100;
+            text-align: center;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter-modal h2 {
+            color: var(--dark-red);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+        }
+
+        .letter-modal p {
+            color: #333;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .flower-icon {
+            font-size: 40px;
+            color: var(--gold);
+            margin: 15px 0;
+        }
+
+        .footer-text {
+            font-weight: bold;
+            color: var(--dark-red);
+            font-size: 1.4rem;
+        }
+
+        /* Hiệu ứng hoa sen bay */
+        .lotus {
+            position: absolute;
+            color: var(--gold);
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gold-dust" id="dust"></div>
+
+    <div class="gift-container" id="gift" onclick="openGift()">
+        <div class="gift-box">🎁</div>
+        <div class="tap-text">Bà ơi, bấm vào đây ạ!</div>
+    </div>
+
+    <div class="letter-modal" id="letter">
+        <h2>Kính tặng Bà Nội ❤️</h2>
+        <div class="flower-icon">⚜️ 🌸 ⚜️</div>
+        <p>
+            "Nhân ngày 8/3, cháu kính chúc Bà luôn mạnh khỏe, vui vẻ và sống thật lâu bên con cháu. 
+            Cảm ơn Bà đã luôn yêu thương và dạy bảo cháu nên người. 
+            Đối với cháu, Bà là người phụ nữ tuyệt vời nhất thế gian!"
+        </p>
+        <div class="footer-text">Cháu của Bà</div>
+    </div>
+
+    <script>
+        function openGift() {
+            document.getElementById('gift').style.display = 'none';
+            document.getElementById('letter').style.display = 'block';
+            
+            // Bắn hiệu ứng hoa sen vàng
+            setInterval(createLotus, 300);
+        }
+
+        function createLotus() {
+            const lotus = document.createElement('div');
+            lotus.className = 'lotus';
+            lotus.innerHTML = '🌸';
+            lotus.style.left = Math.random() * 100 + 'vw';
+            lotus.style.top = '105vh';
+            lotus.style.fontSize = Math.random() * 20 + 20 + 'px';
+            lotus.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(lotus);
+            
+            setTimeout(() => lotus.remove(), 7000);
+        }
+
+        // Tạo bụi vàng rơi
+        function createDust() {
+            const dust = document.createElement('div');
+            dust.style.position = 'absolute';
+            dust.style.width = '2px';
+            dust.style.height = '2px';
+            dust.style.background = 'var(--gold)';
+            dust.style.left = Math.random() * 100 + 'vw';
+            dust.style.top = '-10px';
+            dust.style.borderRadius = '50%';
+            dust.style.boxShadow = '0 0 5px var(--gold)';
+            dust.style.animation = `floatUp ${Math.random() * 3 + 2}s reverse linear infinite`;
+            document.getElementById('dust').appendChild(dust);
+        }
+
+        for(let i=0; i<50; i++) createDust();
+    </script>
+</body>
+</html>
